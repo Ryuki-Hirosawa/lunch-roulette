@@ -28,8 +28,8 @@
         <ul>
             {% for food in foods %}
                 <li>
-                    {{ food }}
-                    <form action="/delete/{{ loop.index0 }}" method="post" style="display: inline;">
+                    {{ food["name"] }}
+                    <form action="/delete/{{ food['id'] }}" method="post" style="display: inline;">
                         <button type="submit">削除</button>
                     </form>
                 </li>
