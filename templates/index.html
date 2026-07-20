@@ -26,6 +26,7 @@
                     max="5000"
                     step="100"
                     value="{{ budget }}"
+                    oninput="document.getElementById('budget-value').textContent = Number(this.value).toLocaleString('ja-JP')"
                 >
 
                 <div class="range-labels">
