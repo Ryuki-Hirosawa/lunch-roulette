@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日の昼食ルーレット</title>
+</head>
+<body>
+    <h1>🍜 今日の昼食ルーレット</h1>
+
+    <form action="/" method="get">
+        <input type="hidden" name="spin" value="1">
+        <button type="submit">ルーレットを回す</button>
+    </form>
+
+    {% if result %}
+        <h2>今日の昼食は...</h2>
+        <h1>{{ result }}</h1>
+    {% else %}
+        <p>ボタンを押して今日の昼食を決めましょう。</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>現在の候補</h2>
+
+    {% if foods %}
+        <ul>
+            {% for food in foods %}
+                <li>
+                    {{ food }}
+                    <form action="/delete/{{ loop.index0 }}" method="post" style="display: inline;">
+                        <button type="submit">削除</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>候補がありません。新しい候補を追加してください。</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>候補を追加</h2>
+
+    <form action="/add" method="post">
+        <input type="text" name="food" placeholder="料理名を入力" required>
+        <button type="submit">追加</button>
+    </form>
+</body>
+</html>
