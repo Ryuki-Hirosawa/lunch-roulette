@@ -5,127 +5,237 @@
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 40px 20px;
+    padding: 36px 16px;
     font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
-    color: #3d3028;
-    background: linear-gradient(135deg, #fff6df, #ffe0b2);
+    color: #4e3528;
+    background: linear-gradient(135deg, #fff7dc, #ffe0a8);
+}
+
+.container {
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+h1,
+h2,
+p {
     text-align: center;
 }
 
-body > * {
-    max-width: 680px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
 h1 {
-    color: #d35400;
-}
-
-body > h1:first-child {
-    margin-bottom: 28px;
-    font-size: 36px;
+    margin: 0 0 26px;
+    color: #cc5900;
+    font-size: clamp(28px, 6vw, 42px);
 }
 
 h2 {
-    margin-top: 24px;
+    margin-top: 0;
     color: #6d4c41;
 }
 
-p {
-    color: #75665d;
+.card {
+    margin-bottom: 24px;
+    padding: 26px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 30px rgba(126, 78, 25, 0.13);
 }
 
-form {
-    margin: 16px auto;
+.roulette-card {
+    text-align: center;
+}
+
+.budget-label {
+    display: block;
+    margin-bottom: 14px;
+    color: #6d4c41;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#budget-value {
+    color: #e56a00;
+    font-size: 30px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #f57c00;
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0 22px;
+    color: #8a7468;
+    font-size: 14px;
 }
 
 button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 10px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 12px;
     color: white;
-    font-size: 15px;
+    background: #f57c00;
+    font-size: 16px;
     font-weight: bold;
-    background-color: #f57c00;
     cursor: pointer;
-    transition: transform 0.15s, background-color 0.15s;
+    transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 button:hover {
-    background-color: #e56700;
+    background: #dc6900;
     transform: translateY(-2px);
 }
 
-input[type="text"] {
-    width: min(320px, 70%);
-    padding: 11px 14px;
-    border: 2px solid #ffc166;
-    border-radius: 10px;
+.spin-button {
+    padding: 14px 34px;
+    font-size: 19px;
+}
+
+.result-box {
+    margin-top: 26px;
+    padding: 22px;
+    border: 3px solid #ffbf52;
+    border-radius: 18px;
+    background: #fff8e8;
+}
+
+.result-name {
+    margin: 10px 0;
+    color: #d75b00;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.result-price,
+.result-budget {
+    margin: 6px 0;
+    color: #6d4c41;
+    font-weight: bold;
+}
+
+.guide,
+.message-box {
+    margin: 22px 0 0;
+}
+
+.error-message {
+    padding: 16px;
+    border-radius: 12px;
+    color: #a3362f;
+    background: #ffe7e4;
+    font-weight: bold;
+}
+
+.food-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.food-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 10px 0;
+    padding: 14px 16px;
+    border-radius: 13px;
+    background: #fff8ec;
+}
+
+.food-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 16px;
+}
+
+.food-name {
+    font-size: 17px;
+}
+
+.food-price {
+    min-width: 90px;
+    color: #d26700;
+    font-weight: bold;
+    text-align: right;
+}
+
+.food-list form {
+    margin: 0;
+}
+
+.delete-button {
+    padding: 8px 14px;
+    background: #e85a52;
+    font-size: 14px;
+}
+
+.delete-button:hover {
+    background: #ca4039;
+}
+
+.add-form {
+    display: grid;
+    grid-template-columns: 1fr 180px auto;
+    align-items: center;
+    gap: 12px;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #ffc56a;
+    border-radius: 11px;
+    background: white;
     font-size: 16px;
     outline: none;
 }
 
-input[type="text"]:focus {
+input[type="text"]:focus,
+input[type="number"]:focus {
     border-color: #f57c00;
 }
 
-ul {
-    padding: 20px;
-    border-radius: 16px;
-    background-color: rgba(255, 255, 255, 0.85);
-    box-shadow: 0 8px 24px rgba(117, 78, 35, 0.12);
-    list-style: none;
-}
-
-li {
+.price-input-wrap {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin: 10px 0;
-    padding: 12px 16px;
-    border-radius: 10px;
-    background-color: #fff8ec;
-    font-size: 17px;
+    gap: 7px;
 }
 
-li form {
-    margin: 0;
-}
-
-li button {
-    padding: 7px 13px;
-    background-color: #e95b54;
-    font-size: 13px;
-}
-
-li button:hover {
-    background-color: #cf413b;
-}
-
-hr {
-    margin-top: 32px;
-    margin-bottom: 32px;
-    border: none;
-    border-top: 1px solid rgba(109, 76, 65, 0.25);
-}
-
-@media (max-width: 600px) {
+@media (max-width: 620px) {
     body {
-        padding: 24px 12px;
+        padding: 22px 10px;
     }
 
-    body > h1:first-child {
-        font-size: 28px;
+    .card {
+        padding: 20px 16px;
     }
 
-    input[type="text"] {
+    .add-form {
+        grid-template-columns: 1fr;
+    }
+
+    .price-input-wrap {
         width: 100%;
-        margin-bottom: 10px;
     }
 
-    li {
-        gap: 12px;
+    .food-list li {
+        align-items: flex-start;
+    }
+
+    .food-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .food-price {
         text-align: left;
     }
 }

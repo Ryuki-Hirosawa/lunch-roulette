@@ -7,46 +7,123 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>🍜 今日の昼食ルーレット</h1>
+    <main class="container">
+        <h1>🍜 今日の昼食ルーレット</h1>
 
-    <form action="/" method="get">
-        <input type="hidden" name="spin" value="1">
-        <button type="submit">ルーレットを回す</button>
-    </form>
+        <section class="card roulette-card">
+            <form action="/" method="get">
+                <input type="hidden" name="spin" value="1">
 
-    {% if result %}
-        <h2>今日の昼食は...</h2>
-        <h1>{{ result }}</h1>
-    {% else %}
-        <p>ボタンを押して今日の昼食を決めましょう。</p>
-    {% endif %}
+                <label for="budget" class="budget-label">
+                    予算上限：<span id="budget-value">{{ budget }}</span>円
+                </label>
 
-    <hr>
+                <input
+                    type="range"
+                    id="budget"
+                    name="budget"
+                    min="500"
+                    max="5000"
+                    step="100"
+                    value="{{ budget }}"
+                >
 
-    <h2>現在の候補</h2>
+                <div class="range-labels">
+                    <span>500円</span>
+                    <span>5,000円</span>
+                </div>
 
-    {% if foods %}
-        <ul>
-            {% for food in foods %}
-                <li>
-                    {{ food["name"] }}
-                    <form action="/delete/{{ food['id'] }}" method="post" style="display: inline;">
-                        <button type="submit">削除</button>
-                    </form>
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>候補がありません。新しい候補を追加してください。</p>
-    {% endif %}
+                <button type="submit" class="spin-button">ルーレットを回す</button>
+            </form>
 
-    <hr>
+            {% if result %}
+                <div class="result-box">
+                    <h2>今日の昼食は...</h2>
+                    <p class="result-name">{{ result["name"] }}</p>
+                    <p class="result-price">目安価格：{{ "{:,}".format(result["price"]) }}円</p>
+                    <p class="result-budget">予算上限：{{ "{:,}".format(budget) }}円</p>
+                </div>
+            {% elif no_match %}
+                <div class="message-box error-message">
+                    {{ "{:,}".format(budget) }}円以下の候補はありません。<br>
+                    予算を上げるか、新しい候補を追加してください。
+                </div>
+            {% else %}
+                <p class="guide">予算を決めて、ルーレットを回してください。</p>
+            {% endif %}
+        </section>
 
-    <h2>候補を追加</h2>
+        <section class="card">
+            <h2>現在の候補</h2>
 
-    <form action="/add" method="post">
-        <input type="text" name="food" placeholder="料理名を入力" required>
-        <button type="submit">追加</button>
-    </form>
+            {% if foods %}
+                <ul class="food-list">
+                    {% for food in foods %}
+                        <li>
+                            <div class="food-info">
+                                <span class="food-name">{{ food["name"] }}</span>
+                                <span class="food-price">{{ "{:,}".format(food["price"]) }}円</span>
+                            </div>
+                            <form action="/delete/{{ food['id'] }}" method="post">
+                                <button type="submit" class="delete-button">削除</button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>候補がありません。新しい候補を追加してください。</p>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <h2>候補を追加</h2>
+
+            <form action="/add" method="post" class="add-form">
+                <input
+                    type="text"
+                    name="food"
+                    placeholder="料理名を入力"
+                    maxlength="50"
+                    required
+                >
+                <div class="price-input-wrap">
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="価格"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                    <span>円</span>
+                </div>
+                <button type="submit">追加</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const rouletteForm = document.getElementById("roulette-form");
+
+        rouletteForm.addEventListener("submit", () => {
+            sessionStorage.setItem("lunchRouletteScrollY", window.scrollY);
+        });
+
+        window.addEventListener("load", () => {
+            const savedScrollY = sessionStorage.getItem("lunchRouletteScrollY");
+
+            if (savedScrollY !== null) {
+                window.scrollTo(0, Number(savedScrollY));
+                sessionStorage.removeItem("lunchRouletteScrollY");
+            }
+        });
+
+        const budgetSlider = document.getElementById("budget");
+        const budgetValue = document.getElementById("budget-value");
+
+        budgetSlider.addEventListener("input", () => {
+            budgetValue.textContent = Number(budgetSlider.value).toLocaleString("ja-JP");
+        });
+    </script>
 </body>
 </html>
